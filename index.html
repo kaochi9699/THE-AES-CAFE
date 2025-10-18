@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE AES CAFE - Menu</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="landing-header">
+        <h1>THE AES CAFE ☕</h1>
+        <p>Taste the vibe, sip the style brewed for those who live with flavor</p>
+        <button onclick="document.getElementById('menu-section').scrollIntoView()">Explore Our Menu</button>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main id="menu-section" class="menu-container">
+        <h2>THE MENU AES CAFE</h2>
+        <div id="menu-items-list" class="menu-grid">
+            <div class="menu-item" data-id="1" data-name="Latte" data-price="4.50">
+                <img src="images/latte.jpg" alt="Latte">
+                <h3>Latte</h3>
+                <p>Smooth espresso with steamed milk.</p>
+                <span class="price">$4.50</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="menu-item" data-id="2" data-name="caramel sea salt" data-price="3.45">
+                <img src="images/caramel sea salt.jpg" alt="caramel sea salt">
+                <h3>caramel sea salt</h3>
+                <p>A sweet touch of caramel, a bold kiss of sea salt.</p>
+                <span class="price">$3.45</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+             <div class="menu-item" data-id="3" data-name="manggo flot" data-price="3.75">
+                <img src="images/manggo flot.jpg" alt="manggo flot">
+                <h3>manggo flot</h3>
+                <p>Sweet, creamy, and oh so mango.</p>
+                <span class="price">$3.75</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+             <div class="menu-item" data-id="4" data-name="berri flot" data-price="3.65">
+                <img src="images/berri flot.jpg" alt="berri flot">
+                <h3>berri flot</h3>
+                <p>Bubbly, berry, and beautifully sweet.</p>
+                <span class="price">$3.65</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+             <div class="menu-item" data-id="5" data-name="choco flot" data-price="3.05">
+                <img src="images/choco flot.jpg" alt="choco flot">
+                <h3>choco flot</h3>
+                <p>Rich chocolate, creamy dreams thats Choco Float.</p>
+                <span class="price">$3.05</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+            <div class="menu-item" data-id="6" data-name="caramel flot" data-price="3.95">
+                <img src="images/caramel flot.jpg" alt="caramel flot">
+                <h3>caramel flot</h3>
+                <p>Classic caramel, elevated to pure delight.</p>
+                <span class="price">$3.95</span>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+            </div>
+    </main>
+
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <h3>Your Order</h3>
+        <ul id="cart-items">
+            </ul>
+        <div class="cart-summary">
+            <p>Subtotal: <span id="cart-subtotal">$0.00</span></p>
+            <p>Tax (5%): <span id="cart-tax">$0.00</span></p>
+            <h4>Total: <span id="cart-total">$0.00</span></h4>
+        </div>
+
+        <button id="checkout-btn" class="checkout-btn" disabled>Proceed to Checkout</button>
+        <button onclick="toggleCart()" class="close-cart-btn">Close</button>
+
+        <div id="checkout-info" class="checkout-details" style="display: none;">
+            <h4>Checkout Information</h4>
+            <form id="checkout-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <select required>
+                    <option value="">Select Pickup Time</option>
+                    <option value="15min">15 Minutes</option>
+                    <option value="30min">30 Minutes</option>
+                </select>
+                <button type="submit">Place Order ($<span id="final-order-total">0.00</span>)</button>
+            </form>
+        </div>
+    </aside>
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Simple call to initialize the listeners once the page is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initMenuListeners();
+            document.getElementById('checkout-btn').addEventListener('click', showCheckoutDetails);
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckout);
+        });
+    </script>
+</body>
+</html>
